@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-deep: #0F1117;
+  --color-surface: #1A1D27;
+  --color-surface-hover: #242834;
+  --color-primary: #7C5CFC;
+  --color-primary-light: #9B80FF;
+  --color-secondary: #00D4AA;
+  --color-energy: #FFB020;
+  --color-danger: #FF4C6A;
+  --color-text-primary: #E8E8ED;
+  --color-text-secondary: #8E8EA0;
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(26, 29, 39, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 92, 252, 0.15);
+  border-radius: 16px;
+}
+
+.glass-card-hover:hover {
+  background: rgba(36, 40, 52, 0.7);
+  border-color: rgba(124, 92, 252, 0.3);
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  background: conic-gradient(from 0deg, #7C5CFC, #00D4AA, #FFB020, #FF4C6A, #7C5CFC);
+  animation: spin 4s linear infinite;
+  z-index: -1;
+}
+
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: #1A1D27;
+  z-index: -1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes xp-fill {
+  from { width: 0%; }
+}
+
+.xp-bar-fill {
+  animation: xp-fill 0.8s ease-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(124, 92, 252, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(124, 92, 252, 0.6); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255, 176, 32, 0.15) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0F1117; }
+::-webkit-scrollbar-thumb { background: #242834; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 92, 252, 0.4); }
+
+/* NYC Skyline */
+.nyc-skyline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath d='M0,200 L0,160 L30,160 L30,120 L40,120 L40,100 L50,100 L50,80 L60,80 L60,100 L70,100 L70,140 L90,140 L90,100 L100,100 L100,60 L105,55 L110,60 L110,100 L120,100 L120,130 L150,130 L150,90 L155,85 L160,90 L160,70 L170,70 L170,90 L180,90 L180,130 L200,130 L200,110 L210,110 L210,50 L215,40 L220,50 L220,110 L240,110 L240,140 L270,140 L270,100 L280,100 L280,30 L285,20 L290,30 L290,100 L310,100 L310,120 L340,120 L340,80 L345,75 L350,80 L350,50 L360,50 L360,80 L370,80 L370,120 L400,120 L400,90 L420,90 L420,60 L425,55 L430,60 L430,90 L450,90 L450,130 L480,130 L480,100 L490,100 L490,40 L495,30 L500,40 L500,100 L520,100 L520,150 L550,150 L550,110 L560,110 L560,70 L565,65 L570,70 L570,50 L575,45 L580,50 L580,70 L590,70 L590,110 L620,110 L620,130 L650,130 L650,90 L660,90 L660,45 L665,35 L670,45 L670,90 L690,90 L690,120 L720,120 L720,80 L730,80 L730,60 L740,60 L740,80 L760,80 L760,100 L780,100 L780,130 L810,130 L810,70 L815,60 L820,70 L820,50 L825,40 L830,50 L830,70 L840,70 L840,130 L870,130 L870,110 L880,110 L880,80 L890,80 L890,55 L895,50 L900,55 L900,80 L910,80 L910,140 L940,140 L940,100 L950,100 L950,60 L955,50 L960,60 L960,100 L980,100 L980,120 L1010,120 L1010,90 L1020,90 L1020,70 L1030,70 L1030,90 L1050,90 L1050,130 L1080,130 L1080,100 L1090,100 L1090,50 L1095,40 L1100,50 L1100,100 L1120,100 L1120,140 L1150,140 L1150,110 L1160,110 L1160,80 L1170,80 L1170,110 L1200,110 L1200,200 Z' fill='%231A1D27' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: 100% auto;
 }

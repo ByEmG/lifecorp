@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/energy-reset",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/crisis-generator",
+      "schedule": "0 12 * * *"
+    }
+  ]
+}
